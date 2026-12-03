@@ -1,3 +1,4 @@
+import os
 import logging
 from sqlalchemy import create_engine, text, inspect
 from sqlalchemy.orm import sessionmaker, declarative_base
@@ -5,10 +6,21 @@ from app.core.config import settings
 
 logger = logging.getLogger("optiroute.database")
 
-db_url = settings.DATABASE_URL
+
+def ensure_sqlite_directory(url: str) -> None:
+    """Create parent directory for file-backed SQLite databases if missing."""
+    if url.startswith("sqlite:///") and ":memory:" not in url and "mode=ro" not in url:
+        sqlite_path = url[len("sqlite:///"):]
+        parent_dir = os.path.dirname(sqlite_path)
+        if parent_dir:
+            os.makedirs(parent_dir, exist_ok=True)
+
+
+db_url = settings.resolved_database_url
 connect_args = {}
 
 if db_url.startswith("sqlite"):
+    ensure_sqlite_directory(db_url)
     connect_args = {"check_same_thread": False}
     engine = create_engine(
         db_url,

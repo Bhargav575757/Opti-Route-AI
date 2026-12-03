@@ -15,6 +15,7 @@ _KNOWN_WEAK_SECRETS = {
 # Resolve the project root .env file so FastAPI loads the same .env
 # regardless of whether uvicorn is started from root or backend/
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+BACKEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ROOT_ENV_PATH = os.path.join(ROOT_DIR, ".env")
 FALLBACK_ENV_PATH = os.path.join(os.path.dirname(__file__), "..", "..", ".env")
 ENV_FILE_PATH = ROOT_ENV_PATH if os.path.exists(ROOT_ENV_PATH) else FALLBACK_ENV_PATH
@@ -51,6 +52,7 @@ class Settings(BaseSettings):
 
     # Database
     DATABASE_URL: str = "sqlite:///./optiroute.db"
+    DATABASE_PATH: Optional[str] = None
 
     # Environment & CORS
     ENVIRONMENT: str = "development"  # development, staging, production
@@ -148,6 +150,15 @@ class Settings(BaseSettings):
     def allowed_origins_list(self) -> List[str]:
         origins = [o.strip() for o in (self.ALLOWED_ORIGINS or "").split(",") if o.strip()]
         return origins or ["http://localhost:3000", "http://127.0.0.1:3000"]
+
+    @property
+    def resolved_database_url(self) -> str:
+        if self.DATABASE_PATH and self.DATABASE_PATH.strip():
+            abs_path = os.path.abspath(self.DATABASE_PATH.strip())
+            return f"sqlite:///{abs_path}"
+        if (self.DATABASE_URL or "").strip() in ("sqlite:///./optiroute.db", "sqlite:///optiroute.db"):
+            return f"sqlite:///{os.path.join(BACKEND_DIR, 'optiroute.db')}"
+        return self.DATABASE_URL
 
     @property
     def openrouter_models(self) -> List[str]:
