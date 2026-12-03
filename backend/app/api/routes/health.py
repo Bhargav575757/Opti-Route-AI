@@ -22,7 +22,8 @@ async def health_check(db: Session = Depends(get_db)):
     provider_health = await llm_execution_service.check_all_providers()
 
     key_flags = {
-        "groq": bool(settings.GROQ_API_KEY or settings.GROK_API_KEY),
+        "groq": bool(settings.GROQ_API_KEY),
+        "grok": bool(settings.xai_api_key),
         "openrouter": bool(settings.OPENROUTER_API_KEY),
         "gemini": bool(settings.GEMINI_API_KEY),
         "cloudflare": bool(settings.CLOUDFLARE_API_TOKEN and settings.CLOUDFLARE_ACCOUNT_ID),
@@ -48,7 +49,7 @@ async def health_check(db: Session = Depends(get_db)):
         "providers": safe_providers,
         "openai_key_configured": key_flags["openai"],
         "groq_key_configured": key_flags["groq"],
-        "grok_key_configured": key_flags["groq"],
+        "grok_key_configured": key_flags["grok"],
         "openrouter_key_configured": key_flags["openrouter"],
         "gemini_key_configured": key_flags["gemini"],
         "cloudflare_key_configured": key_flags["cloudflare"],

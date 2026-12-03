@@ -43,8 +43,8 @@ async def get_settings(db: Session = Depends(get_db)):
         max_escalations=max_esc,
         routing_strategy=strat,
         openai_key_configured=bool(settings.OPENAI_API_KEY),
-        groq_key_configured=bool(settings.GROQ_API_KEY or settings.GROK_API_KEY),
-        grok_key_configured=bool(settings.GROQ_API_KEY or settings.GROK_API_KEY),
+        groq_key_configured=bool(settings.GROQ_API_KEY),
+        grok_key_configured=bool(settings.xai_api_key),
         ollama_available=True
     )
 

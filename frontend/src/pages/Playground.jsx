@@ -862,7 +862,7 @@ export default function Playground() {
                     </div>
 
                     <div className="space-y-1.5">
-                      {['groq', 'openrouter', 'gemini', 'cloudflare', 'openai', 'ollama'].map((prov) => {
+                      {['groq', 'grok', 'openrouter', 'gemini', 'cloudflare', 'openai', 'ollama'].map((prov) => {
                         const info = providerHealth?.providers?.[prov];
                         const ok = Boolean(info?.available);
                         const configured = info?.key_configured ?? Boolean(providerHealth?.[`${prov}_key_configured`]);

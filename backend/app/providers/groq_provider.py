@@ -17,7 +17,7 @@ logger = logging.getLogger("optiroute.providers.groq")
 class GroqProvider(BaseLLMProvider):
     def __init__(self):
         self.mock_fallback = MockLLMProvider()
-        self.api_key = settings.GROQ_API_KEY or settings.GROK_API_KEY
+        self.api_key = settings.GROQ_API_KEY
         self.client = None
         self._loop = None
         self.is_configured = bool(self.api_key and len(self.api_key.strip()) > 5 and not self.api_key.startswith("your_"))

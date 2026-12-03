@@ -110,6 +110,28 @@ DEFAULT_MODEL_REGISTRY = [
         "is_active": True
     },
     {
+        "name": "grok-3-mini",
+        "display_name": "xAI Grok 3 Mini",
+        "provider": "grok",
+        "tier": "SIMPLE",
+        "cost_per_1k_input": 0.0003,
+        "cost_per_1k_output": 0.0005,
+        "avg_latency_ms": 400.0,
+        "capability_score": 84.0,
+        "is_active": True
+    },
+    {
+        "name": "grok-3",
+        "display_name": "xAI Grok 3 Flagship",
+        "provider": "grok",
+        "tier": "COMPLEX",
+        "cost_per_1k_input": 0.0030,
+        "cost_per_1k_output": 0.0150,
+        "avg_latency_ms": 800.0,
+        "capability_score": 96.0,
+        "is_active": True
+    },
+    {
         "name": "llama3:8b",
         "display_name": "Ollama Llama 3 8B (Local)",
         "provider": "ollama",
@@ -219,7 +241,10 @@ class LLMRouterService:
         if provider == "openai":
             return bool(settings.OPENAI_API_KEY and len(settings.OPENAI_API_KEY.strip()) > 5)
         if provider == "groq":
-            key = settings.GROQ_API_KEY or settings.GROK_API_KEY
+            key = settings.GROQ_API_KEY
+            return bool(key and len(key.strip()) > 5 and not key.startswith("your_"))
+        if provider in ("grok", "xai"):
+            key = settings.xai_api_key
             return bool(key and len(key.strip()) > 5 and not key.startswith("your_"))
         if provider == "openrouter":
             return bool(settings.OPENROUTER_API_KEY and len(settings.OPENROUTER_API_KEY.strip()) > 10)

@@ -4,6 +4,7 @@ from typing import Dict, Any, Optional
 from app.providers.openai_provider import OpenAIProvider
 from app.providers.ollama_provider import OllamaProvider
 from app.providers.groq_provider import GroqProvider
+from app.providers.grok_provider import GrokProvider
 from app.providers.openrouter_provider import OpenRouterProvider
 from app.providers.gemini_provider import GeminiProvider
 from app.providers.cloudflare_provider import CloudflareProvider
@@ -18,6 +19,7 @@ class LLMExecutionService:
         self.openai_provider = OpenAIProvider()
         self.ollama_provider = OllamaProvider()
         self.groq_provider = GroqProvider()
+        self.grok_provider = GrokProvider()
         self.openrouter_provider = OpenRouterProvider()
         self.gemini_provider = GeminiProvider()
         self.cloudflare_provider = CloudflareProvider()
@@ -27,6 +29,8 @@ class LLMExecutionService:
             "openai": self.openai_provider,
             "ollama": self.ollama_provider,
             "groq": self.groq_provider,
+            "grok": self.grok_provider,
+            "xai": self.grok_provider,
             "openrouter": self.openrouter_provider,
             "gemini": self.gemini_provider,
             "cloudflare": self.cloudflare_provider,
@@ -44,7 +48,9 @@ class LLMExecutionService:
             return "cloudflare"
         if "gemini" in lower_model and not lower_model.startswith("google/"):
             return "gemini"
-        if "groq" in lower_model or "grok" in lower_model or "gpt-oss" in lower_model or "qwen" in lower_model:
+        if "grok" in lower_model or "xai" in lower_model:
+            return "grok"
+        if "groq" in lower_model or "gpt-oss" in lower_model or "qwen" in lower_model:
             return "groq"
         if "gpt-3.5" in lower_model or "gpt-4" in lower_model or "openai" in lower_model:
             return "openai"
@@ -64,9 +70,10 @@ class LLMExecutionService:
         return await target_provider.generate_response(prompt, model_name, **kwargs)
 
     async def check_all_providers(self) -> Dict[str, Any]:
-        names = ["groq", "openrouter", "gemini", "cloudflare", "openai", "ollama", "mock"]
+        names = ["groq", "grok", "openrouter", "gemini", "cloudflare", "openai", "ollama", "mock"]
         providers = [
             self.groq_provider,
+            self.grok_provider,
             self.openrouter_provider,
             self.gemini_provider,
             self.cloudflare_provider,

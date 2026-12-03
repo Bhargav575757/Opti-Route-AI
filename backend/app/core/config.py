@@ -71,6 +71,7 @@ class Settings(BaseSettings):
     # Provider API Keys
     GROQ_API_KEY: Optional[str] = None
     GROK_API_KEY: Optional[str] = None
+    XAI_API_KEY: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
     OLLAMA_BASE_URL: str = "http://localhost:11434"
 
@@ -171,6 +172,10 @@ class Settings(BaseSettings):
 
         # 4. Local development default -> backend/optiroute.db
         return f"sqlite:///{os.path.join(BACKEND_DIR, 'optiroute.db')}"
+
+    @property
+    def xai_api_key(self) -> Optional[str]:
+        return self.XAI_API_KEY or self.GROK_API_KEY
 
     @property
     def openrouter_models(self) -> List[str]:

@@ -12,7 +12,12 @@ MODEL_PRICING: Dict[str, Dict[str, float]] = {
     "qwen/qwen3.8-27b": {"input": 0.0002, "output": 0.0005},
     "openai/gpt-oss-120b": {"input": 0.0005, "output": 0.0015},
     "groq": {"input": 0.0002, "output": 0.0005},
-    "grok": {"input": 0.0002, "output": 0.0005},
+    # xAI Grok LLMs
+    "grok": {"input": 0.0003, "output": 0.0005},
+    "grok-3-mini": {"input": 0.0003, "output": 0.0005},
+    "grok-3-fast": {"input": 0.0050, "output": 0.0250},
+    "grok-3": {"input": 0.0030, "output": 0.0150},
+    "grok-2-latest": {"input": 0.0020, "output": 0.0100},
     # OpenRouter (:free models — verified zero pricing)
     "nvidia/nemotron-3-ultra-550b-a55b:free": {"input": 0.0, "output": 0.0},
     "nvidia/nemotron-3.5-lightning:free": {"input": 0.0, "output": 0.0},
