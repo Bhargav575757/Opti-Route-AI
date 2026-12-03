@@ -865,15 +865,20 @@ export default function Playground() {
                       {['groq', 'grok', 'openrouter', 'gemini', 'cloudflare', 'openai', 'ollama'].map((prov) => {
                         const info = providerHealth?.providers?.[prov];
                         const ok = Boolean(info?.available);
+                        const isAuthError = info?.status === 'auth_error';
                         const configured = info?.key_configured ?? Boolean(providerHealth?.[`${prov}_key_configured`]);
-                        const badgeText = ok ? 'Reachable' : configured ? 'Unreachable' : 'Missing';
+                        const badgeText = ok ? 'Reachable' : isAuthError ? 'Invalid Key' : configured ? 'Unreachable' : 'Missing';
                         const badgeClass = ok
                           ? 'bg-emerald-500/15 text-emerald-400'
+                          : isAuthError
+                          ? 'bg-rose-500/15 text-rose-400'
                           : configured
                           ? 'bg-amber-500/15 text-amber-400'
                           : 'bg-rose-500/15 text-rose-400';
                         const subtitleText = ok
                           ? 'Configured & Reachable'
+                          : isAuthError
+                          ? 'Authentication failed — check API key'
                           : configured
                           ? (prov === 'ollama' ? 'Local service unreachable' : 'Key configured, endpoint unreachable')
                           : 'Credential not configured';

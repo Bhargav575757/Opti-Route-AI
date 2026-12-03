@@ -76,6 +76,26 @@ async def test_grok_provider_error_handling_and_health_check(monkeypatch):
         with pytest.raises(ProviderAuthError):
             await provider.generate_response("Hi", "grok-3")
 
+    # 400 Incorrect API key -> ProviderAuthError (xAI returns 400 for invalid keys)
+    resp_400 = MagicMock(status_code=400, text='{"code":"invalid-argument","error":"Incorrect API key provided."}')
+    c400 = AsyncMock()
+    c400.post.return_value = resp_400
+    cm400 = AsyncMock()
+    cm400.__aenter__.return_value = c400
+    with patch("app.providers.grok_provider.httpx.AsyncClient", return_value=cm400):
+        with pytest.raises(ProviderAuthError):
+            await provider.generate_response("Hi", "grok-3")
+
+    # Health check 400 Incorrect API key -> auth_error (not unreachable)
+    c400_hc = AsyncMock()
+    c400_hc.get.return_value = resp_400
+    cm400_hc = AsyncMock()
+    cm400_hc.__aenter__.return_value = c400_hc
+    with patch("app.providers.grok_provider.httpx.AsyncClient", return_value=cm400_hc):
+        hc_bad = await provider.health_check()
+    assert hc_bad["status"] == "auth_error"
+    assert hc_bad["available"] is False
+
     # 429 -> ProviderUnavailableError
     resp_429 = MagicMock(status_code=429, text="Rate limited")
     c429 = AsyncMock()

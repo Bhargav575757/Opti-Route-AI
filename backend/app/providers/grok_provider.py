@@ -63,7 +63,9 @@ class GrokProvider(BaseLLMProvider):
                 res = await client.post(url, headers=headers, json=payload)
 
             latency = (time.time() - start_time) * 1000
-            if res.status_code in (401, 403):
+            if res.status_code in (401, 403) or (
+                res.status_code == 400 and "api key" in res.text.lower()
+            ):
                 raise ProviderAuthError(f"xAI Grok auth error ({res.status_code}): {res.text[:200]}")
             if res.status_code != 200:
                 raise ProviderUnavailableError(f"xAI Grok API HTTP {res.status_code}: {res.text[:250]}")
@@ -112,9 +114,12 @@ class GrokProvider(BaseLLMProvider):
                     "available": True,
                     "model_count": len(models),
                 }
+            is_auth_err = res.status_code in (401, 403) or (
+                res.status_code == 400 and "api key" in res.text.lower()
+            )
             return {
                 "provider": "grok",
-                "status": "auth_error" if res.status_code in (401, 403) else "unreachable",
+                "status": "auth_error" if is_auth_err else "unreachable",
                 "available": False,
                 "error": f"HTTP {res.status_code}: {res.text[:150]}",
             }
