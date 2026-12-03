@@ -153,12 +153,24 @@ class Settings(BaseSettings):
 
     @property
     def resolved_database_url(self) -> str:
+        # 1. Explicit DATABASE_PATH always takes precedence (no silent fallback)
         if self.DATABASE_PATH and self.DATABASE_PATH.strip():
             abs_path = os.path.abspath(self.DATABASE_PATH.strip())
             return f"sqlite:///{abs_path}"
-        if (self.DATABASE_URL or "").strip() in ("sqlite:///./optiroute.db", "sqlite:///optiroute.db"):
-            return f"sqlite:///{os.path.join(BACKEND_DIR, 'optiroute.db')}"
-        return self.DATABASE_URL
+
+        # 2. Custom non-default DATABASE_URL (e.g., PostgreSQL or explicit SQLite URL)
+        raw_url = (self.DATABASE_URL or "").strip()
+        if raw_url and raw_url not in ("sqlite:///./optiroute.db", "sqlite:///optiroute.db"):
+            return raw_url
+
+        # 3. Render Free / production without Persistent Disk -> writable /tmp/optiroute/optiroute.db
+        is_render = os.getenv("RENDER", "").strip().lower() in ("true", "1", "yes")
+        is_prod = (self.ENVIRONMENT or "development").strip().lower() in ("production", "prod")
+        if is_render or is_prod:
+            return "sqlite:////tmp/optiroute/optiroute.db"
+
+        # 4. Local development default -> backend/optiroute.db
+        return f"sqlite:///{os.path.join(BACKEND_DIR, 'optiroute.db')}"
 
     @property
     def openrouter_models(self) -> List[str]:

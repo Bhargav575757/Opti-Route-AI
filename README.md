@@ -208,7 +208,7 @@ Optiroute/
 - **Git**
 
 ### Environment Configuration
-Copy `.env.example` to `.env` in the project root:
+Copy `.env.example` to `.env` in the projecfffft root:
 ```bash
 cp .env.example .env
 ```

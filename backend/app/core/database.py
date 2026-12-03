@@ -8,12 +8,19 @@ logger = logging.getLogger("optiroute.database")
 
 
 def ensure_sqlite_directory(url: str) -> None:
-    """Create parent directory for file-backed SQLite databases if missing."""
+    """Create parent directory for file-backed SQLite databases; fail loudly if not writable."""
     if url.startswith("sqlite:///") and ":memory:" not in url and "mode=ro" not in url:
         sqlite_path = url[len("sqlite:///"):]
         parent_dir = os.path.dirname(sqlite_path)
         if parent_dir:
-            os.makedirs(parent_dir, exist_ok=True)
+            try:
+                os.makedirs(parent_dir, exist_ok=True)
+            except PermissionError as exc:
+                raise PermissionError(
+                    f"Cannot create SQLite database directory '{parent_dir}'. "
+                    f"On Render Free without a Persistent Disk, leave DATABASE_PATH unset "
+                    f"(uses /tmp/optiroute/optiroute.db) or set DATABASE_PATH=/tmp/optiroute/optiroute.db."
+                ) from exc
 
 
 db_url = settings.resolved_database_url
