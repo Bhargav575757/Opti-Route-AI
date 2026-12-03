@@ -1,0 +1,642 @@
+{
+  "demo_prompts": [
+    {
+      "request_id": "req-7ddcf34104",
+      "session_id": "chat-81ca096fec05",
+      "prompt": "What is the capital of France and what is its population?",
+      "response": "Direct Response to prompt: 'What is the capital of France and what is its population?'\n\nThis request requires straightforward factual knowledge. Paris is the capital of France. Provided by OptiRoute AI automated fast-tier routing engine.",
+      "cache_hit": false,
+      "complexity": "SIMPLE",
+      "complexity_confidence": 0.9,
+      "nlp_features": {
+        "length": 57,
+        "word_count": 11,
+        "estimated_tokens": 14,
+        "has_question": true,
+        "has_code_request": false,
+        "requires_reasoning": false,
+        "has_constraints": false,
+        "sentence_count": 1,
+        "keywords": [
+          "france",
+          "population",
+          "capital"
+        ]
+      },
+      "initial_model": "llama3:8b",
+      "selected_model": "llama3:8b",
+      "final_model": "llama3:8b",
+      "provider": "mock (fallback: ollama unavailable)",
+      "routing_strategy": "cost_optimized",
+      "is_mock": true,
+      "routing_reason": "Classified prompt complexity as SIMPLE (90% confidence). Cost-Optimized Strategy: selected lowest-cost active model meeting SIMPLE tier. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+      "quality_score": 90.0,
+      "quality_status": "PASS",
+      "quality_reason": "Response length meets sufficiency standard.",
+      "is_escalated": false,
+      "escalation_count": 0,
+      "input_tokens": 22,
+      "output_tokens": 70,
+      "total_tokens": 92,
+      "cost": 1.6e-05,
+      "cost_usd": 1.6e-05,
+      "cost_inr": 0.0014,
+      "cost_saved": 0.001144,
+      "cost_saved_usd": 0.001144,
+      "cost_saved_inr": 0.0955,
+      "latency_ms": 1304.26,
+      "pipeline_steps": [
+        {
+          "step": "1. INPUT VALIDATION",
+          "status": "SUCCESS",
+          "latency_ms": 0.0,
+          "detail": {
+            "prompt_length": 57,
+            "user_authenticated": true
+          }
+        },
+        {
+          "step": "2. CACHE CHECK",
+          "status": "CACHE MISS",
+          "latency_ms": 0.0,
+          "detail": {
+            "cache_status": "MISS"
+          }
+        },
+        {
+          "step": "3. NLP ANALYSIS",
+          "status": "SUCCESS",
+          "latency_ms": 0.13,
+          "detail": {
+            "length": 57,
+            "word_count": 11,
+            "estimated_tokens": 14,
+            "has_question": true,
+            "has_code_request": false,
+            "requires_reasoning": false,
+            "has_constraints": false,
+            "sentence_count": 1,
+            "keywords": [
+              "france",
+              "population",
+              "capital"
+            ]
+          }
+        },
+        {
+          "step": "4. COMPLEXITY CLASSIFICATION",
+          "status": "SUCCESS",
+          "latency_ms": 1235.28,
+          "detail": {
+            "tier": "SIMPLE",
+            "confidence": 0.9
+          }
+        },
+        {
+          "step": "5. LLM ROUTING",
+          "status": "SUCCESS",
+          "latency_ms": 1.81,
+          "detail": {
+            "complexity": "SIMPLE",
+            "selected_model": "llama3:8b",
+            "provider": "ollama",
+            "routing_strategy": "cost_optimized",
+            "routing_reason": "Classified prompt complexity as SIMPLE (90% confidence). Cost-Optimized Strategy: selected lowest-cost active model meeting SIMPLE tier. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+            "estimated_cost": 0.0,
+            "estimated_cost_inr": 0.0,
+            "expected_latency_ms": 650.0,
+            "capability_score": 85.0
+          }
+        },
+        {
+          "step": "6. RESPONSE GENERATION",
+          "status": "SUCCESS",
+          "latency_ms": 51.1,
+          "detail": {
+            "model": "llama3:8b",
+            "provider": "mock (fallback: ollama unavailable)",
+            "is_mock": true,
+            "input_tokens": 22,
+            "output_tokens": 70
+          }
+        },
+        {
+          "step": "7. QUALITY VERIFICATION",
+          "status": "PASS",
+          "latency_ms": 0.02,
+          "detail": {
+            "quality_score": 90.0,
+            "quality_status": "PASS",
+            "quality_reason": "Response length meets sufficiency standard.",
+            "passed": true
+          }
+        }
+      ],
+      "task_name": "Simple General Question",
+      "input_prompt": "What is the capital of France and what is its population?",
+      "applied_strategy": "cost_optimized"
+    },
+    {
+      "request_id": "req-21c40aac74",
+      "session_id": "chat-f0d0318f47da",
+      "prompt": "Write a clean Python function to verify if a given string is a palindrome, ignoring punctuation and spaces, with unit tests.",
+      "response": "Here is an efficient implementation in Python:\n\n```python\ndef optimize_routing(prompt_complexity: str, cost_budget: float):\n    \"\"\"Determines optimal LLM target model based on complexity.\"\"\"\n    if prompt_complexity == 'SIMPLE':\n        return 'gpt-3.5-turbo'\n    elif prompt_complexity == 'MODERATE':\n        return 'gpt-4o-mini'\n    else:\n        return 'gpt-4o'\n```\n\nThis function ensures cost efficiency while preserving high output quality.",
+      "cache_hit": false,
+      "complexity": "MODERATE",
+      "complexity_confidence": 0.45,
+      "nlp_features": {
+        "length": 124,
+        "word_count": 21,
+        "estimated_tokens": 31,
+        "has_question": false,
+        "has_code_request": true,
+        "requires_reasoning": false,
+        "has_constraints": false,
+        "sentence_count": 1,
+        "keywords": [
+          "function",
+          "write",
+          "python",
+          "palindrome",
+          "spaces",
+          "string"
+        ]
+      },
+      "initial_model": "llama3:8b",
+      "selected_model": "llama3:8b",
+      "final_model": "llama3:8b",
+      "provider": "mock (fallback: ollama unavailable)",
+      "routing_strategy": "balanced",
+      "is_mock": true,
+      "routing_reason": "Classified prompt complexity as MODERATE (45% confidence). Balanced Strategy: optimal equilibrium between accuracy, speed, and cost expenditure. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+      "quality_score": 100.0,
+      "quality_status": "PASS",
+      "quality_reason": "Response length meets sufficiency standard. | Code block request properly formatted and present.",
+      "is_escalated": false,
+      "escalation_count": 0,
+      "input_tokens": 42,
+      "output_tokens": 94,
+      "total_tokens": 136,
+      "cost": 2.3e-05,
+      "cost_usd": 2.3e-05,
+      "cost_inr": 0.0019,
+      "cost_saved": 0.001597,
+      "cost_saved_usd": 0.001597,
+      "cost_saved_inr": 0.1333,
+      "latency_ms": 65.4,
+      "pipeline_steps": [
+        {
+          "step": "1. INPUT VALIDATION",
+          "status": "SUCCESS",
+          "latency_ms": 0.0,
+          "detail": {
+            "prompt_length": 124,
+            "user_authenticated": true
+          }
+        },
+        {
+          "step": "2. CACHE CHECK",
+          "status": "CACHE MISS",
+          "latency_ms": 0.0,
+          "detail": {
+            "cache_status": "MISS"
+          }
+        },
+        {
+          "step": "3. NLP ANALYSIS",
+          "status": "SUCCESS",
+          "latency_ms": 0.03,
+          "detail": {
+            "length": 124,
+            "word_count": 21,
+            "estimated_tokens": 31,
+            "has_question": false,
+            "has_code_request": true,
+            "requires_reasoning": false,
+            "has_constraints": false,
+            "sentence_count": 1,
+            "keywords": [
+              "function",
+              "write",
+              "python",
+              "palindrome",
+              "spaces",
+              "string"
+            ]
+          }
+        },
+        {
+          "step": "4. COMPLEXITY CLASSIFICATION",
+          "status": "SUCCESS",
+          "latency_ms": 4.23,
+          "detail": {
+            "tier": "MODERATE",
+            "confidence": 0.45
+          }
+        },
+        {
+          "step": "5. LLM ROUTING",
+          "status": "SUCCESS",
+          "latency_ms": 0.57,
+          "detail": {
+            "complexity": "MODERATE",
+            "selected_model": "llama3:8b",
+            "provider": "ollama",
+            "routing_strategy": "balanced",
+            "routing_reason": "Classified prompt complexity as MODERATE (45% confidence). Balanced Strategy: optimal equilibrium between accuracy, speed, and cost expenditure. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+            "estimated_cost": 0.0,
+            "estimated_cost_inr": 0.0,
+            "expected_latency_ms": 650.0,
+            "capability_score": 85.0
+          }
+        },
+        {
+          "step": "6. RESPONSE GENERATION",
+          "status": "SUCCESS",
+          "latency_ms": 51.14,
+          "detail": {
+            "model": "llama3:8b",
+            "provider": "mock (fallback: ollama unavailable)",
+            "is_mock": true,
+            "input_tokens": 42,
+            "output_tokens": 94
+          }
+        },
+        {
+          "step": "7. QUALITY VERIFICATION",
+          "status": "PASS",
+          "latency_ms": 0.02,
+          "detail": {
+            "quality_score": 100.0,
+            "quality_status": "PASS",
+            "quality_reason": "Response length meets sufficiency standard. | Code block request properly formatted and present.",
+            "passed": true
+          }
+        }
+      ],
+      "task_name": "Code Generation Task",
+      "input_prompt": "Write a clean Python function to verify if a given string is a palindrome, ignoring punctuation and spaces, with unit tests.",
+      "applied_strategy": "balanced"
+    },
+    {
+      "request_id": "req-4dcb23c8a7",
+      "session_id": "chat-402c0980a8ab",
+      "prompt": "Solve this logic problem step-by-step: If all Bloops are Razzies, and some Razzies are Lairds, and no Lairds are Zips, can we definitively conclude that no Bloops are Zips? Prove your answer using formal syllogistic deductions.",
+      "response": "**Short answer:**  \nNo \u2013 from the three premises we cannot deduce *\u201cNo Bloops are Zips.\u201d*  \nThe conclusion is **not** logically forced; a model can be built in which all three premises are true while a Blooop\u2011Zip exists.\n\nBelow is a **step\u2011by\u2011step proof** of the failure, using the ordinary rules of Aristotelian\u2011type (syllogistic) logic and a concrete counter\u2011model.\n\n---\n\n## 1.  Translate the premises into categorical form  \n\n| English statement | Categorical form | Symbolic abbreviation |\n|-------------------|------------------|-----------------------|\n| All Bloops are Razzies. | **A**\u2011proposition: *All* B are R. | **A**(B,R) |\n| Some Razzies are Lairds. | **I**\u2011proposition: *Some* R are L. | **I**(R,L) |\n| No Lairds are Zips. | **E**\u2011proposition: *No* L are Z. | **E**(L,Z) |\n\nThe desired conclusion would be  \n\n*No Bloops are Zips.* \u2192 **E**(B,Z).\n\n---\n\n## 2.  Why a syllogism cannot be formed  \n\nA classical categorical syllogism contains **exactly three distinct terms** (major, minor, middle).  \nOur four statements involve **four distinct terms**:  \n\n* B = Bloops  \n* R =",
+      "cache_hit": false,
+      "complexity": "MODERATE",
+      "complexity_confidence": 0.42,
+      "nlp_features": {
+        "length": 227,
+        "word_count": 38,
+        "estimated_tokens": 56,
+        "has_question": true,
+        "has_code_request": false,
+        "requires_reasoning": false,
+        "has_constraints": false,
+        "sentence_count": 2,
+        "keywords": [
+          "conclude",
+          "razzies",
+          "answer",
+          "solve",
+          "syllogistic",
+          "prove"
+        ]
+      },
+      "initial_model": "openai/gpt-oss-120b",
+      "selected_model": "openai/gpt-oss-120b",
+      "final_model": "openai/gpt-oss-120b",
+      "provider": "groq",
+      "routing_strategy": "performance_first",
+      "is_mock": false,
+      "routing_reason": "Classified prompt complexity as MODERATE (42% confidence). Performance-First Strategy: prioritized maximum capability score (97.0) and minimal latency. Routed to 'openai/gpt-oss-120b' (GROQ) with estimated latency ~800.0ms.",
+      "quality_score": 90.0,
+      "quality_status": "PASS",
+      "quality_reason": "Response length meets sufficiency standard.",
+      "is_escalated": false,
+      "escalation_count": 0,
+      "input_tokens": 131,
+      "output_tokens": 1000,
+      "total_tokens": 1131,
+      "cost": 0.001566,
+      "cost_usd": 0.001566,
+      "cost_inr": 0.1307,
+      "cost_saved": 0.014089,
+      "cost_saved_usd": 0.014089,
+      "cost_saved_inr": 1.1765,
+      "latency_ms": 6313.03,
+      "pipeline_steps": [
+        {
+          "step": "1. INPUT VALIDATION",
+          "status": "SUCCESS",
+          "latency_ms": 0.0,
+          "detail": {
+            "prompt_length": 227,
+            "user_authenticated": true
+          }
+        },
+        {
+          "step": "2. CACHE CHECK",
+          "status": "CACHE MISS",
+          "latency_ms": 0.0,
+          "detail": {
+            "cache_status": "MISS"
+          }
+        },
+        {
+          "step": "3. NLP ANALYSIS",
+          "status": "SUCCESS",
+          "latency_ms": 0.04,
+          "detail": {
+            "length": 227,
+            "word_count": 38,
+            "estimated_tokens": 56,
+            "has_question": true,
+            "has_code_request": false,
+            "requires_reasoning": false,
+            "has_constraints": false,
+            "sentence_count": 2,
+            "keywords": [
+              "conclude",
+              "razzies",
+              "answer",
+              "solve",
+              "syllogistic",
+              "prove"
+            ]
+          }
+        },
+        {
+          "step": "4. COMPLEXITY CLASSIFICATION",
+          "status": "SUCCESS",
+          "latency_ms": 5.42,
+          "detail": {
+            "tier": "MODERATE",
+            "confidence": 0.42
+          }
+        },
+        {
+          "step": "5. LLM ROUTING",
+          "status": "SUCCESS",
+          "latency_ms": 0.55,
+          "detail": {
+            "complexity": "MODERATE",
+            "selected_model": "openai/gpt-oss-120b",
+            "provider": "groq",
+            "routing_strategy": "performance_first",
+            "routing_reason": "Classified prompt complexity as MODERATE (42% confidence). Performance-First Strategy: prioritized maximum capability score (97.0) and minimal latency. Routed to 'openai/gpt-oss-120b' (GROQ) with estimated latency ~800.0ms.",
+            "estimated_cost": 0.001,
+            "estimated_cost_inr": 0.0835,
+            "expected_latency_ms": 800.0,
+            "capability_score": 97.0
+          }
+        },
+        {
+          "step": "6. RESPONSE GENERATION",
+          "status": "SUCCESS",
+          "latency_ms": 6304.17,
+          "detail": {
+            "model": "openai/gpt-oss-120b",
+            "provider": "groq",
+            "is_mock": false,
+            "input_tokens": 131,
+            "output_tokens": 1000
+          }
+        },
+        {
+          "step": "7. QUALITY VERIFICATION",
+          "status": "PASS",
+          "latency_ms": 0.61,
+          "detail": {
+            "quality_score": 90.0,
+            "quality_status": "PASS",
+            "quality_reason": "Response length meets sufficiency standard.",
+            "passed": true
+          }
+        }
+      ],
+      "task_name": "Complex Reasoning Task",
+      "input_prompt": "Solve this logic problem step-by-step: If all Bloops are Razzies, and some Razzies are Lairds, and no Lairds are Zips, can we definitively conclude that no Bloops are Zips? Prove your answer using formal syllogistic deductions.",
+      "applied_strategy": "performance_first"
+    },
+    {
+      "request_id": "req-20d5632ec2",
+      "session_id": "chat-c708e3e8055b",
+      "prompt": "Summarize the architectural advantages of an API Gateway in modern microservice architectures into three clear, high-impact bullet points focusing on security, observability, and traffic routing.",
+      "response": "Comprehensive response generated for your prompt: 'Summarize the architectural advantages of an API Gateway in modern microservice architectures into three clear, high-impact bullet points focusing on security, observability, and traffic routing.'.\n\nOptiRoute AI successfully evaluated your request complexity and dispatched it to the optimal model ('llama3:8b'). The response fulfills all structural and contextual requirements.",
+      "cache_hit": false,
+      "complexity": "MODERATE",
+      "complexity_confidence": 0.61,
+      "nlp_features": {
+        "length": 195,
+        "word_count": 26,
+        "estimated_tokens": 48,
+        "has_question": false,
+        "has_code_request": false,
+        "requires_reasoning": true,
+        "has_constraints": true,
+        "sentence_count": 1,
+        "keywords": [
+          "summarize",
+          "bullet",
+          "advantages",
+          "focusing",
+          "traffic",
+          "security"
+        ]
+      },
+      "initial_model": "llama3:8b",
+      "selected_model": "llama3:8b",
+      "final_model": "llama3:8b",
+      "provider": "mock (fallback: ollama unavailable)",
+      "routing_strategy": "balanced",
+      "is_mock": true,
+      "routing_reason": "Classified prompt complexity as MODERATE (61% confidence). Balanced Strategy: optimal equilibrium between accuracy, speed, and cost expenditure. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+      "quality_score": 80.0,
+      "quality_status": "PASS",
+      "quality_reason": "Response length meets sufficiency standard. | Prompt specified structural constraints, but response lacks bulleted or structured formatting.",
+      "is_escalated": false,
+      "escalation_count": 0,
+      "input_tokens": 50,
+      "output_tokens": 108,
+      "total_tokens": 158,
+      "cost": 2.7e-05,
+      "cost_usd": 2.7e-05,
+      "cost_inr": 0.0022,
+      "cost_saved": 0.001843,
+      "cost_saved_usd": 0.001843,
+      "cost_saved_inr": 0.1539,
+      "latency_ms": 66.26,
+      "pipeline_steps": [
+        {
+          "step": "1. INPUT VALIDATION",
+          "status": "SUCCESS",
+          "latency_ms": 0.0,
+          "detail": {
+            "prompt_length": 195,
+            "user_authenticated": true
+          }
+        },
+        {
+          "step": "2. CACHE CHECK",
+          "status": "CACHE MISS",
+          "latency_ms": 0.0,
+          "detail": {
+            "cache_status": "MISS"
+          }
+        },
+        {
+          "step": "3. NLP ANALYSIS",
+          "status": "SUCCESS",
+          "latency_ms": 0.04,
+          "detail": {
+            "length": 195,
+            "word_count": 26,
+            "estimated_tokens": 48,
+            "has_question": false,
+            "has_code_request": false,
+            "requires_reasoning": true,
+            "has_constraints": true,
+            "sentence_count": 1,
+            "keywords": [
+              "summarize",
+              "bullet",
+              "advantages",
+              "focusing",
+              "traffic",
+              "security"
+            ]
+          }
+        },
+        {
+          "step": "4. COMPLEXITY CLASSIFICATION",
+          "status": "SUCCESS",
+          "latency_ms": 5.1,
+          "detail": {
+            "tier": "MODERATE",
+            "confidence": 0.61
+          }
+        },
+        {
+          "step": "5. LLM ROUTING",
+          "status": "SUCCESS",
+          "latency_ms": 1.07,
+          "detail": {
+            "complexity": "MODERATE",
+            "selected_model": "llama3:8b",
+            "provider": "ollama",
+            "routing_strategy": "balanced",
+            "routing_reason": "Classified prompt complexity as MODERATE (61% confidence). Balanced Strategy: optimal equilibrium between accuracy, speed, and cost expenditure. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+            "estimated_cost": 0.0,
+            "estimated_cost_inr": 0.0,
+            "expected_latency_ms": 650.0,
+            "capability_score": 85.0
+          }
+        },
+        {
+          "step": "6. RESPONSE GENERATION",
+          "status": "SUCCESS",
+          "latency_ms": 51.09,
+          "detail": {
+            "model": "llama3:8b",
+            "provider": "mock (fallback: ollama unavailable)",
+            "is_mock": true,
+            "input_tokens": 50,
+            "output_tokens": 108
+          }
+        },
+        {
+          "step": "7. QUALITY VERIFICATION",
+          "status": "PASS",
+          "latency_ms": 0.02,
+          "detail": {
+            "quality_score": 80.0,
+            "quality_status": "PASS",
+            "quality_reason": "Response length meets sufficiency standard. | Prompt specified structural constraints, but response lacks bulleted or structured formatting.",
+            "passed": true
+          }
+        }
+      ],
+      "task_name": "Text Summarization Task",
+      "input_prompt": "Summarize the architectural advantages of an API Gateway in modern microservice architectures into three clear, high-impact bullet points focusing on security, observability, and traffic routing.",
+      "applied_strategy": "balanced"
+    }
+  ],
+  "strategy_comparison": {
+    "cost_optimized": {
+      "prompt": "Write a complete production-ready Python LRU Cache class with O(1) get and put complexity, double linked list, and thread locks.",
+      "complexity": "MODERATE",
+      "confidence": 0.39,
+      "selected_model": "llama3:8b",
+      "provider": "ollama",
+      "strategy": "cost_optimized",
+      "reasoning": "Classified prompt complexity as MODERATE (39% confidence). Cost-Optimized Strategy: selected lowest-cost active model meeting MODERATE tier. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+      "estimated_cost": 0.0,
+      "estimated_cost_inr": 0.0,
+      "expected_latency_ms": 650.0,
+      "capability_match": 85.0
+    },
+    "balanced": {
+      "prompt": "Write a complete production-ready Python LRU Cache class with O(1) get and put complexity, double linked list, and thread locks.",
+      "complexity": "MODERATE",
+      "confidence": 0.39,
+      "selected_model": "llama3:8b",
+      "provider": "ollama",
+      "strategy": "balanced",
+      "reasoning": "Classified prompt complexity as MODERATE (39% confidence). Balanced Strategy: optimal equilibrium between accuracy, speed, and cost expenditure. Routed to 'llama3:8b' (OLLAMA) with estimated latency ~650.0ms.",
+      "estimated_cost": 0.0,
+      "estimated_cost_inr": 0.0,
+      "expected_latency_ms": 650.0,
+      "capability_match": 85.0
+    },
+    "performance_first": {
+      "prompt": "Write a complete production-ready Python LRU Cache class with O(1) get and put complexity, double linked list, and thread locks.",
+      "complexity": "MODERATE",
+      "confidence": 0.39,
+      "selected_model": "openai/gpt-oss-120b",
+      "provider": "groq",
+      "strategy": "performance_first",
+      "reasoning": "Classified prompt complexity as MODERATE (39% confidence). Performance-First Strategy: prioritized maximum capability score (97.0) and minimal latency. Routed to 'openai/gpt-oss-120b' (GROQ) with estimated latency ~800.0ms.",
+      "estimated_cost": 0.001,
+      "estimated_cost_inr": 0.0835,
+      "expected_latency_ms": 800.0,
+      "capability_match": 97.0
+    }
+  },
+  "cache_benchmark": {
+    "prompt": "Explain the concept of zero-knowledge proofs in two concise sentences. (Nonce: 1795517276.162644)",
+    "miss": {
+      "cache_hit": false,
+      "latency_ms": 63.08,
+      "cost_usd": 1.9e-05,
+      "cost_inr": 0.0016,
+      "provider": "mock (fallback: ollama unavailable)",
+      "model": "llama3:8b"
+    },
+    "hit": {
+      "cache_hit": true,
+      "latency_ms": 9.78,
+      "cost_usd": 0.0,
+      "cost_inr": 0.0,
+      "provider": "cache",
+      "model": "llama3:8b",
+      "avoided_provider_calls": 1,
+      "saved_usd": 1.9e-05,
+      "saved_inr": 0.0016,
+      "latency_reduction_pct": 84.5
+    }
+  },
+  "workload_savings": {
+    "evaluated_requests": 4,
+    "total_tokens_evaluated": 1517,
+    "baseline_model": "OpenAI GPT-4o Flagship ($10.00 / 1M tokens)",
+    "baseline_cost_usd": 0.01517,
+    "baseline_cost_inr": 1.2667,
+    "optiroute_cost_usd": 0.001632,
+    "optiroute_cost_inr": 0.1363,
+    "amount_saved_usd": 0.013538,
+    "amount_saved_inr": 1.1304,
+    "savings_percentage": 89.24
+  }
+}

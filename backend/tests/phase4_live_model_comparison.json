@@ -1,0 +1,50 @@
+[
+  {
+    "model_name": "Groq Fast OSS 20B",
+    "model_id": "openai/gpt-oss-20b",
+    "tier": "SIMPLE",
+    "provider": "Groq Cloud LPU",
+    "input_tokens": 101,
+    "output_tokens": 300,
+    "total_tokens": 401,
+    "input_cost_usd": 1e-05,
+    "output_cost_usd": 6e-05,
+    "total_cost_usd": 7e-05,
+    "total_cost_inr": 0.0059,
+    "latency_ms": 3140.36,
+    "is_mock": false,
+    "response_preview": ""
+  },
+  {
+    "model_name": "Groq Qwen 27B",
+    "model_id": "qwen/qwen3.8-27b",
+    "tier": "MODERATE",
+    "provider": "Groq Cloud LPU",
+    "input_tokens": 43,
+    "output_tokens": 167,
+    "total_tokens": 210,
+    "input_cost_usd": 9e-06,
+    "output_cost_usd": 8.4e-05,
+    "total_cost_usd": 9.2e-05,
+    "total_cost_inr": 0.0077,
+    "latency_ms": 946.16,
+    "is_mock": false,
+    "response_preview": "*   **Traversal Strategy**: BFS explores all neighbor nodes at the present depth prior to moving on to nodes at the next"
+  },
+  {
+    "model_name": "Groq Flagship OSS 120B",
+    "model_id": "openai/gpt-oss-120b",
+    "tier": "COMPLEX",
+    "provider": "Groq Cloud LPU",
+    "input_tokens": 101,
+    "output_tokens": 203,
+    "total_tokens": 304,
+    "input_cost_usd": 5.1e-05,
+    "output_cost_usd": 0.000305,
+    "total_cost_usd": 0.000355,
+    "total_cost_inr": 0.0296,
+    "latency_ms": 861.75,
+    "is_mock": false,
+    "response_preview": "- **Traversal order:** BFS explores vertices level\u2011by\u2011level using a queue (nearest nodes first), while DFS dives deep al"
+  }
+]
